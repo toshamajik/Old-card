@@ -900,38 +900,37 @@ changeRadar(type = "\u041e\u0432\u0430\u043b\u044c\u043d\u044b\u0439", color = n
     } catch (e) {}
   },
 
-init() {
-  try {
-    eLUdD_O.attemptInitialization(() => {
-      setTimeout(() => {
-        let radarType = null;
-        let radarColor = null;
+  init() {
+    try {
+      eLUdD_O.attemptInitialization(() => {
+        setTimeout(() => {
+          let radarType = null;
+          let radarColor = null;
 
-        const scripts = NewHudAssets?.scripts || [];
-        for (const script of scripts) {
-          const config = this._parseConfig(script);
-          const mappedType = config.rawType ? this.data.typeMap[config.rawType] : null;
+          const scripts = NewHudAssets?.scripts || [];
+          for (const script of scripts) {
+            const config = this._parseConfig(script);
+            const mappedType = config.rawType ? this.data.typeMap[config.rawType] : null;
 
-          if (mappedType) {
-            radarType = mappedType;
-            if (config.color) {
-              radarColor = config.color;
+            if (mappedType) {
+              radarType = mappedType;
+              if (config.color) {
+                radarColor = config.color;
+              }
+              break;
             }
-            break;
           }
-        }
 
-        if (radarType) {
-          this.changeRadar(radarType, radarColor);
-          if (radarType !== "\u041e\u0432\u0430\u043b\u044c\u043d\u044b\u0439") {
-            eLUdD_O.notification.show("info", "" + radarType + " радар", "Загружен");
+          if (radarType) {
+            this.changeRadar(radarType, radarColor);
+            if (radarType !== "\u041e\u0432\u0430\u043b\u044c\u043d\u044b\u0439") {
+              eLUdD_O.notification.show("info", "" + radarType + " радар", "Загружен");
+            }
           }
-        } else {
-          this.setDefaultOval();
-        }
-      }, 200);
-    }, 250, "HudloaderRadar init");
-  } catch (e) {}
+        }, 200);
+      }, 250, "HudloaderRadar init");
+    } catch (e) {}
+  },
 },
 
   oldInfoCard: {
@@ -4252,11 +4251,3 @@ let RsjJIos = setInterval(() => {
   var app = document.getElementById("app") || document.body;
   observer.observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
 })();
-
-setDefaultOval() {
-  const OVAL_TYPE = "\u041e\u0432\u0430\u043b\u044c\u043d\u044b\u0439";
-  try {
-    this.changeRadar(OVAL_TYPE, null);
-  } catch (e) {}
-  return OVAL_TYPE;
-},
